@@ -51,6 +51,16 @@ final class MessageGuardTest extends TestCase
         self::assertFalse($this->guard->filter((new Email)->to('dead@example.com')));
     }
 
+    public function test_a_message_asked_for_by_the_person_reaches_a_suppressed_address(): void
+    {
+        $email = (new Email)->to('dead@example.com');
+        $email->getHeaders()->addTextHeader(MessageGuard::BYPASS_HEADER, '1');
+
+        self::assertTrue($this->guard->filter($email));
+        self::assertSame(['dead@example.com'], array_map(static fn ($a) => $a->getAddress(), $email->getTo()));
+        self::assertFalse($email->getHeaders()->has(MessageGuard::BYPASS_HEADER));
+    }
+
     public function test_an_invalid_tag_falls_back_to_the_default_one(): void
     {
         $email = (new Email)->to('bob@example.com');

@@ -62,6 +62,15 @@ public function headers(): Headers
 }
 ```
 
+A message the person asked for right now (login link, address confirmation, account recovery) must reach them even if their address is suppressed, otherwise they could never confirm it again. Add the bypass header; the message is still signed, and a new refusal keeps the address suppressed:
+
+```php
+public function headers(): Headers
+{
+    return new Headers(text: [\SenderBounce\MessageGuard::BYPASS_HEADER => '1']);
+}
+```
+
 Laravel derives the envelope sender from the `Return-Path` header, unless the message has a `Sender` header: do not set one.
 
 ### Symfony
@@ -81,7 +90,7 @@ sender_bounce:
     # maildir: '%kernel.project_dir%/var/mail/bounces'
 ```
 
-Listen to `SenderBounce\Symfony\MailBouncedEvent`, and run `bin/console sender-bounce:process` every minute (cron or Scheduler). The envelope sender is set when the message actually leaves, after Messenger if the mailer is asynchronous.
+The tag and bypass headers work the same way (`MessageGuard::TAG_HEADER`, `MessageGuard::BYPASS_HEADER`). Listen to `SenderBounce\Symfony\MailBouncedEvent`, and run `bin/console sender-bounce:process` every minute (cron or Scheduler). The envelope sender is set when the message actually leaves, after Messenger if the mailer is asynchronous.
 
 ## Postfix
 
@@ -121,7 +130,7 @@ No MX is needed: the local Postfix writes the notices of the refusals it receive
 
 ## Lifting a suppression
 
-An address never leaves the suppression list on its own: your application removes it when the address is confirmed again (a verification link) or when an administrator lifts it.
+An address never leaves the suppression list on its own: your application removes it when the address is confirmed again (a verification link, sent with the bypass header) or when an administrator lifts it.
 
 ## License
 
