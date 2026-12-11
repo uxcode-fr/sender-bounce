@@ -11,7 +11,7 @@ Your application hands its messages to the local Postfix, which accepts them at 
 
 The storage of the suppression list belongs to your application (a table, a column on users…): you implement one interface.
 
-Works with **Laravel** (11 or later) and **Symfony** (6.4 or later). PHP 8.2 or later.
+Works with **Laravel** (12 or later) and **Symfony** (6.4 or later). PHP 8.2 or later.
 
 ## Why the notice cannot be forged
 
