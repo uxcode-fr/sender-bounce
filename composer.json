@@ -1,0 +1,61 @@
+{
+  "name": "uxcode-fr/sender-bounce",
+  "description": "Stop sending to addresses that bounce: signed Return-Path, delivery status notifications read from a Postfix Maildir, suppression list check before every message. Laravel and Symfony.",
+  "type": "library",
+  "license": "MIT",
+  "homepage": "https://github.com/uxcode-fr/sender-bounce",
+  "keywords": ["email", "bounce", "dsn", "postfix", "suppression", "deliverability", "laravel", "symfony"],
+  "authors": [
+    {
+      "name": "Arnaud Lemercier",
+      "email": "arnaud@wixiweb.fr",
+      "homepage": "https://github.com/uxcode-fr",
+      "role": "Developer"
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/uxcode-fr/sender-bounce/issues",
+    "source": "https://github.com/uxcode-fr/sender-bounce"
+  },
+  "require": {
+    "php": ">=8.2",
+    "psr/event-dispatcher": "^1.0",
+    "psr/log": "^2.0|^3.0",
+    "symfony/mime": "^6.4|^7.0"
+  },
+  "require-dev": {
+    "orchestra/testbench": "^9.0|^10.0",
+    "phpunit/phpunit": "^11.0",
+    "symfony/framework-bundle": "^6.4|^7.0",
+    "symfony/mailer": "^6.4|^7.0"
+  },
+  "suggest": {
+    "laravel/framework": "Laravel 11 or later: the service provider is discovered automatically",
+    "symfony/mailer": "Symfony 6.4 or later: register SenderBounce\\Symfony\\SenderBounceBundle"
+  },
+  "autoload": {
+    "psr-4": {
+      "SenderBounce\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "SenderBounce\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "SenderBounce\\Laravel\\SenderBounceServiceProvider"
+      ]
+    }
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true,
+  "scripts": {
+    "test": "phpunit"
+  }
+}

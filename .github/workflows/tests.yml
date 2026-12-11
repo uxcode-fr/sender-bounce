@@ -1,0 +1,27 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Lowest versions announced: Laravel 11 and Symfony 6.4.
+          - { php: '8.2', laravel: '11.*', symfony: '6.4.*', testbench: '9.*' }
+          - { php: '8.3', laravel: '12.*', symfony: '7.*', testbench: '10.*' }
+          - { php: '8.5', laravel: '*', symfony: '7.*', testbench: '*' }
+    name: PHP ${{ matrix.php }}, Laravel ${{ matrix.laravel }}, Symfony ${{ matrix.symfony }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: composer require --dev --no-update "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "symfony/framework-bundle:${{ matrix.symfony }}" "symfony/mailer:${{ matrix.symfony }}" "symfony/mime:${{ matrix.symfony }}"
+      - run: composer update --prefer-dist --no-interaction --no-progress
+      - run: vendor/bin/phpunit
