@@ -14,7 +14,8 @@ jobs:
           # The two bridges are independent: Laravel 12 requires Symfony 7, so Symfony 6.4 is tested without Laravel.
           - { name: 'Symfony 6.4', php: '8.2', require: '"symfony/framework-bundle:6.4.*" "symfony/mailer:6.4.*" "symfony/console:6.4.*"', with: '--with symfony/mime:6.4.*', remove: 'orchestra/testbench', suites: 'core,symfony' }
           - { name: 'Laravel 12', php: '8.2', require: '"orchestra/testbench:10.*"', with: '', remove: '', suites: 'core,laravel,symfony' }
-          - { name: 'Latest', php: '8.5', require: '', with: '', remove: '', suites: 'core,laravel,symfony' }
+          - { name: 'Symfony 7', php: '8.3', require: '"symfony/framework-bundle:7.*" "symfony/mailer:7.*" "symfony/console:7.*"', with: '--with symfony/mime:7.*', remove: 'orchestra/testbench', suites: 'core,symfony' }
+          - { name: 'Laravel 13, Symfony 8', php: '8.5', require: '', with: '', remove: '', suites: 'core,laravel,symfony' }
     name: ${{ matrix.name }} (PHP ${{ matrix.php }})
     steps:
       - uses: actions/checkout@v4
